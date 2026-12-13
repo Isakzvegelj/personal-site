@@ -913,3 +913,9 @@ body:is([data-site="adora"],[data-site="pomona"],[data-site="isak"]) #dock .menu
 @media(max-width:930px){.mast .langLink{margin-left:auto;margin-right:12px}#dock .langLink{margin-left:0;margin-right:10px}}
 @media(max-width:480px){#dock .langLink{display:none}.calendarLive summary h3{font-size:19px}.reservationLive iframe{min-height:595px}.calendarLive summary{align-items:flex-start;flex-direction:column;gap:3px}.booking-rooms{gap:7px}.booking-rooms a{font-size:14px}}
 
+
+.projectBio .caseNotes { margin-top:1rem; border-block:1px solid var(--hair); padding-bottom:0 }
+.projectBio .caseNotes summary { cursor:pointer; padding:1rem 0; font-weight:500; list-style:disclosure-closed }
+.projectBio .caseNotes[open] summary { list-style:disclosure-open }
+.projectBio .caseNotes strong { display:block; line-height:1.5 }
+.projectBio .caseNotes .prose { padding-bottom:1rem }

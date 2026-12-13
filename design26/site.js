@@ -250,9 +250,33 @@ const folio=[
  ['breakfast','Adora Breakfast','Restaurant · Bled','A breakfast site for visitors and hotel guests. The menu, opening times and table enquiries are close together.'],
  ['zakistar','Zakistar','E-commerce · Slovenia','A product site for handmade pebble sandals, with close-up photography of the textures and colour options.']
 ];
+const caseNotes={
+  "adora": [
+    "How can a family narrow eight rooms down to the right two?",
+    "I added a filter for four guests and put each room’s bed layout, size and outlook on its card. Families can compare the Executive and Superior suites before opening the booking form."
+  ],
+  "pomona": [
+    "What changes when you book the entire villa?",
+    "I separated the three ways to stay. A couple can open a room calendar or explore the Pool House. Groups can check what becomes private, including the kitchen and pool, and enquire for up to eight guests."
+  ],
+  "maxis": [
+    "How much can a guest learn before choosing dates?",
+    "I paired a 360° tour with the details that matter for a short stay, including two parking spaces and coffee facilities without a kitchen. Guests can switch between rates, the calendar and booking without leaving the page."
+  ],
+  "breakfast": [
+    "What will breakfast cost for the whole table?",
+    "I built a bilingual calculator that distinguishes day visitors, hotel guests and stays with breakfast included. Guests can review the total and seating preference before sending a request."
+  ],
+  "zakistar": [
+    "How can shoppers inspect a handmade product online?",
+    "I used close-up photographs to show the pebble texture and colour variations so shoppers can compare finishes before choosing a pair."
+  ]
+};
 function renderWork(i){
  const [id,n,tag,s]=folio[i];
- $('#projectSpot').innerHTML=div('fade',ext(urls[id],img(id+'-site.jpg',n+' website')+'<span>View website</span>','screen')+div('projectBio',kicker(num(i+1)+' / 05 · '+tag)+el('h3','',n)+copy(s)+ext(urls[id],'Visit live project')));
+ const [question,answer]=caseNotes[id];
+ const notes=`<details class="caseNotes"><summary>Project notes</summary><strong>${question}</strong>${copy(answer)}</details>`;
+ $('#projectSpot').innerHTML=div('fade',ext(urls[id],img(id+'-site.jpg',n+' website')+'<span>View website</span>','screen')+div('projectBio',kicker(num(i+1)+' / 05 · '+tag)+el('h3','',n)+copy(s)+notes+ext(urls[id],'Visit live project')));
  all('.projectsList button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
 }
 function showRaces(i){
